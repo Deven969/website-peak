@@ -47,7 +47,7 @@ export default function Login() {
           <button type="submit" className="login-submit">Sign in</button>
 
           <p className="login-signup">
-            Don't have an account? <a href="#login">Sign up</a>
+            Don't have an account? <a href="#signup">Sign up</a>
           </p>
         </form>
       </section>

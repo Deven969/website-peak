@@ -687,3 +687,7 @@ ul {
         display: none;
     }
 }
+.login-error {
+    font-size: 0.85rem;
+    color: #ff8a8a;
+}

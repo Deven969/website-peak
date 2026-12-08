@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
@@ -11,5 +12,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", ubah);
   }, []);
 
-  return hash === "#login" ? <Login /> : <Home />;
+  if (hash === "#login") return <Login />;
+  if (hash === "#signup") return <SignUp />;
+  return <Home />;
 }
