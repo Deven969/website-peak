@@ -121,7 +121,7 @@ ul {
     padding: 10px 22px;
     border-radius: 999px;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 1.2rem;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -236,7 +236,7 @@ ul {
 
 .hero p {
     max-width: 520px;
-    font-size: 1.1rem;
+    font-size: 1.6rem;
     line-height: 1.6;
     color: #cfd9e6;
     margin-bottom: 40px;
@@ -396,7 +396,7 @@ ul {
 .showcase-tag {
     display: inline-block;
     margin-bottom: 16px;
-    font-size: 0.8rem;
+    font-size: 1.8rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #9fb0c6;
@@ -409,6 +409,7 @@ ul {
 }
 
 .showcase-text p {
+    font-size: 1.3rem;
     max-width: 360px;
     line-height: 1.6;
     color: #cfd9e6;
