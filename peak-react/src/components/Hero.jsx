@@ -10,7 +10,7 @@ export default function Hero() {
         <p>Skip the endless scrolling. Peak helps you uncover great finds at great prices, fast and stress-free.</p>
         <a
           href="#produk"
-          className="btn btn-glow"
+          className="btn btn-primary"
           onClick={(e) => { e.preventDefault(); scrollKe("produk"); }}
         >
           Peek Product
