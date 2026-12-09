@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { scrollKe } from "../utils/scrollKe";
+
 const links = [
   { id: "produk", label: "Product" },
   { id: "promo", label: "Steals" },
@@ -8,22 +9,11 @@ const links = [
 ];
 
 export default function Navbar() {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-
-  const keSection = (e, id) => {
-    e.preventDefault();
-    setOpen(false);
-    if (pathname !== "/") {
-      navigate("/");
-      setTimeout(() => scrollKe(id), 100);
-    } else {
-      scrollKe(id);
-    }
-  };
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   // 1. Pantau scroll
   useEffect(() => {
@@ -49,6 +39,17 @@ export default function Navbar() {
 
   const tutupMenu = () => setOpen(false);
 
+  const keSection = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    if (pathname !== "/") {
+      navigate("/");
+      setTimeout(() => scrollKe(id), 100);
+    } else {
+      scrollKe(id);
+    }
+  };
+
   return (
     <header className={scrolled ? "navbar scrolled" : "navbar"}>
       <div className="nav-container">
@@ -70,13 +71,22 @@ export default function Navbar() {
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
-                  className={activeId === link.id ? "active" : ""}
+                  className={pathname === "/" && activeId === link.id ? "active" : ""}
                   onClick={(e) => keSection(e, link.id)}
                 >
                   {link.label}
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/produk"
+                className={pathname === "/produk" ? "active" : ""}
+                onClick={tutupMenu}
+              >
+                Shop
+              </Link>
+            </li>
           </ul>
           <div className="nav-actions">
             <Link to="/login" className="btn btn-outline" onClick={tutupMenu}>Login</Link>
