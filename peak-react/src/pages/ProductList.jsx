@@ -26,7 +26,7 @@ export default function ProductList() {
       <main>
         <section className="shop-hero" id="shop">
           <div className="container">
-            <h1>.</h1>
+            <h1>Peak Shop</h1>
             <p>Laptop, PC, and accessories at prices that make sense.</p>
           </div>
         </section>
