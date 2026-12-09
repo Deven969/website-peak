@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { scrollKe } from "../utils/scrollKe";
 const links = [
   { id: "produk", label: "Product" },
   { id: "promo", label: "Steals" },
@@ -7,6 +8,19 @@ const links = [
 ];
 
 export default function Navbar() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const keSection = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    if (pathname !== "/") {
+      navigate("/");
+      setTimeout(() => scrollKe(id), 100);
+    } else {
+      scrollKe(id);
+    }
+  };
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
@@ -38,7 +52,7 @@ export default function Navbar() {
   return (
     <header className={scrolled ? "navbar scrolled" : "navbar"}>
       <div className="nav-container">
-        <a href="#home" className="logo">Peak</a>
+        <a href="#home" className="logo" onClick={(e) => keSection(e, "home")}>Peak</a>
 
         <button
           className="hamburger"
@@ -57,7 +71,7 @@ export default function Navbar() {
                 <a
                   href={`#${link.id}`}
                   className={activeId === link.id ? "active" : ""}
-                  onClick={tutupMenu}
+                  onClick={(e) => keSection(e, link.id)}
                 >
                   {link.label}
                 </a>
@@ -65,7 +79,7 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="nav-actions">
-            <a href="#login" className="btn btn-outline" onClick={tutupMenu}>Login</a>
+            <Link to="/login" className="btn btn-outline" onClick={tutupMenu}>Login</Link>
           </div>
         </nav>
       </div>

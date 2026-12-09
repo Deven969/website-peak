@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 
 export default function Login() {
@@ -14,7 +15,7 @@ export default function Login() {
     <main className="login-page">
       <section className="login-left">
         <form className="login-box" onSubmit={kirim}>
-          <a href="#home" className="logo">Peak</a>
+          <Link to="/" className="logo">Peak</Link>
           <h1>Good to see you again!<br />Log in to Peak.</h1>
 
           <button type="button" className="login-social">Log in with Facebook</button>
@@ -41,13 +42,13 @@ export default function Login() {
 
           <div className="login-row">
             <label><input type="checkbox" /> Remember me</label>
-            <a href="#login">Forgot password?</a>
+            <Link to="/login">Forgot password?</Link>
           </div>
 
           <button type="submit" className="login-submit">Sign in</button>
 
           <p className="login-signup">
-            Don't have an account? <a href="#signup">Sign up</a>
+            Don't have an account? <Link to="/signup">Sign up</Link>
           </p>
         </form>
       </section>

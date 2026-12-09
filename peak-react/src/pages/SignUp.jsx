@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function SignUp() {
+  const navigate = useNavigate();
   const [nama, setNama] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,14 +18,14 @@ export default function SignUp() {
     }
     setError("");
     alert(`Akun dicoba dibuat untuk: ${nama} (${email})`);
-    window.location.hash = "#login";
+    navigate("/login");
   };
 
   return (
     <main className="login-page">
       <section className="login-left">
         <form className="login-box" onSubmit={kirim}>
-          <a href="#home" className="logo">Peak</a>
+          <Link to="/" className="logo">Peak</Link>
           <h1>New here?<br />Create your Peak account.</h1>
 
           <button type="button" className="login-social">Sign up with Facebook</button>
@@ -69,7 +71,7 @@ export default function SignUp() {
           <button type="submit" className="login-submit">Create account</button>
 
           <p className="login-signup">
-            Already have an account? <a href="#login">Log in</a>
+            Already have an account? <Link to="/login">Log in</Link>
           </p>
         </form>
       </section>
