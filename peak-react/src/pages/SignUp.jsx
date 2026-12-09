@@ -25,6 +25,7 @@ export default function SignUp() {
     <main className="login-page">
       <section className="login-left">
         <form className="login-box" onSubmit={kirim}>
+          <Link to="/" className="back-link">Back</Link>
           <Link to="/" className="logo">Peak</Link>
           <h1>New here?<br />Create your Peak account.</h1>
 

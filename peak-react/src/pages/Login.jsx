@@ -15,6 +15,7 @@ export default function Login() {
     <main className="login-page">
       <section className="login-left">
         <form className="login-box" onSubmit={kirim}>
+          <Link to="/" className="back-link">Back</Link>
           <Link to="/" className="logo">Peak</Link>
           <h1>Good to see you again!<br />Log in to Peak.</h1>
 
@@ -57,7 +58,7 @@ export default function Login() {
         <h2>Everything at one place</h2>
         <p>Find great products at great prices, fast and stress-free.</p>
         <img
-          src={`${import.meta.env.BASE_URL}assets/img/products/dogi.jpg`}
+          src={`${import.meta.env.BASE_URL}assets/img/products/Cetak Biru Teknis Laptop.png`}
           alt="Featured computer"
         />
       </section>
