@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const base = import.meta.env.BASE_URL;
+
 const rupiah = (n) =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -8,7 +10,7 @@ const rupiah = (n) =>
   }).format(n);
 
 export default function ProductCard({ product, onAdd }) {
-  const { name, category, price, oldPrice, rating, reviews, image } = product;
+  const { name, price, oldPrice, rating, reviews, image } = product;
   const [liked, setLiked] = useState(false);
   const [added, setAdded] = useState(false);
 
@@ -47,16 +49,12 @@ export default function ProductCard({ product, onAdd }) {
       </div>
 
       <div className="product-info">
-        <span className="product-cat">{category}</span>
         <h3 className="product-name">{name}</h3>
 
         <div className="product-rating">
-          <span className="stars" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className={i < Math.round(rating) ? "on" : ""}>★</span>
-            ))}
-          </span>
-          <span>{rating.toFixed(1)} · {reviews.toLocaleString("id-ID")} reviews</span>
+          <span className="star" aria-hidden="true">★</span>
+          <strong>{rating.toFixed(1)}</strong>
+          <span>({reviews.toLocaleString("id-ID")})</span>
         </div>
 
         <div className="product-price">
@@ -65,10 +63,30 @@ export default function ProductCard({ product, onAdd }) {
         </div>
 
         <div className="product-actions">
-          <button type="button" className="pc-btn pc-btn-ghost" onClick={tambah}>
-            {added ? "Added ✓" : "Add to cart"}
+          <button
+            type="button"
+            className={added ? "pc-btn pc-btn-cart added" : "pc-btn pc-btn-cart"}
+            aria-label={`Add ${name} to cart`}
+            title="Add to cart"
+            onClick={tambah}
+          >
+            {added ? (
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path
+                  d="m5 12.5 4.5 4.5L19 7.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            ) : (
+              <img src={`${base}assets/img/icons/cart.svg`} className="icon" alt="" />
+            )}
           </button>
-          <button type="button" className="pc-btn pc-btn-solid">Buy now</button>
+
+          <button type="button" className="pc-btn pc-btn-solid">Pick</button>
         </div>
       </div>
     </article>

@@ -755,18 +755,10 @@ ul {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 20px 22px 24px;
-}
-
-.product-cat {
-    font-size: 0.85rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-soft);
+    padding: 24px 24px 26px;
 }
 
 .product-name {
-    margin: 6px 0 10px;
     font-size: 1.3rem;
     line-height: 1.25;
 }
@@ -774,30 +766,27 @@ ul {
 .product-rating {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    margin-top: 8px;
     font-size: 0.95rem;
     color: var(--text-soft);
 }
 
-.stars {
-    display: inline-flex;
-    letter-spacing: 1px;
-}
-
-.stars span {
-    color: rgba(255, 255, 255, 0.2);
-}
-
-.stars span.on {
+.product-rating .star {
     color: var(--accent);
+}
+
+.product-rating strong {
+    font-weight: 600;
+    color: var(--text-light);
 }
 
 .product-price {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 10px;
-    margin: 16px 0 20px;
+    gap: 2px 10px;
+    margin: 20px 0 24px;
 }
 
 .product-price strong {
@@ -806,45 +795,131 @@ ul {
 }
 
 .product-price s {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--text-soft);
 }
 
+/* tombol: keranjang kecil + Pick dominan */
 .product-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 10px;
     margin-top: auto;
 }
 
 .pc-btn {
-    padding: 14px 10px;
+    height: 52px;
     border-radius: 999px;
     font: inherit;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
 }
 
-/* tombol sekunder: Add to cart */
-.pc-btn-ghost {
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: transparent;
-    color: var(--text-light);
-    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+.pc-btn-solid {
+    flex: 1;           /* ambil semua sisa lebar */
+    border: 0;
 }
 
-.pc-btn-ghost:hover {
+.pc-btn-cart {
+    flex: none;
+    width: 52px;       /* lingkaran sempurna */
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--text-light);
+    transition: transform 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.pc-btn-cart:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* tombol utama: Buy now (gaya warnanya di bagian 3) */
-.pc-btn-solid {
-    border: 0;
+.pc-btn-cart .icon {
+    width: 22px;
+    height: 22px;
 }
 
+.pc-btn-cart.added {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ===== PENCARIAN ===== */
+.shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 460px;
+}
+
+.search-box > svg {
+    position: absolute;
+    left: 18px;
+    color: var(--navy-500);
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 52px;
+    padding: 0 48px 0 50px;
+    border: 1px solid rgba(10, 24, 48, 0.15);
+    border-radius: 999px;
+    outline: none;
+    background: #fff;
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 1.05rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box input::placeholder {
+    color: #6b7a90;
+}
+
+.search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.2);
+}
+
+.search-clear {
+    position: absolute;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(10, 24, 48, 0.08);
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-clear:hover {
+    background: rgba(10, 24, 48, 0.15);
+}
+
+.empty-state {
+    padding: 64px 0;
+    text-align: center;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
 @media (max-width: 768px) {
     .chip-count {
         margin-left: 0;
